@@ -1,0 +1,10 @@
+node_modules
+dist
+.DS_Store
+*.log
+.vite
+.impeccable
+
+# TEMP: requiere scope 'workflow' en el token de gh para hacer push.
+# Habilitar tras:  gh auth refresh -h github.com -s workflow
+.github/workflows/deploy.yml
