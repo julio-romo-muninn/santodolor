@@ -1,12 +1,24 @@
 import { useEffect } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
 
 // Motor de animación portado íntegro del index.html original (IIFE basado en
 // selectores). Corre una vez tras el montaje y limpia en unmount.
+// Las libs (gsap, ScrollTrigger, lenis) se cargan con import() dinámico dentro
+// del efecto: así el prerender SSR en Node nunca las evalúa, y no bloquean el
+// primer render en el cliente.
 export default function useScrollAnimations() {
   useEffect(() => {
+    let cancelled = false;
+    let dispose = () => {};
+    Promise.all([import('gsap'), import('gsap/ScrollTrigger'), import('lenis')])
+      .then(([gsapMod, stMod, lenisMod]) => {
+        if (cancelled) return;
+        dispose = runAnimations(gsapMod.default, stMod.ScrollTrigger, lenisMod.default);
+      });
+    return () => { cancelled = true; dispose(); };
+  }, []);
+}
+
+function runAnimations(gsap, ScrollTrigger, Lenis) {
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var G = true;
     gsap.registerPlugin(ScrollTrigger);
@@ -260,5 +272,4 @@ export default function useScrollAnimations() {
       clearTimeout(rt);
       document.documentElement.style.overflow='';
     };
-  }, []);
 }
