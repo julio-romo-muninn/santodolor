@@ -12,6 +12,7 @@ import Lineup from './components/Lineup.jsx';
 import Mesa from './components/Mesa.jsx';
 import Campo from './components/Campo.jsx';
 import Footer from './components/Footer.jsx';
+import CookieBanner from './components/CookieBanner.jsx';
 
 export default function App() {
   useScrollAnimations();
@@ -39,6 +40,7 @@ export default function App() {
       </main>
 
       <Footer />
+      <CookieBanner />
     </>
   );
 }

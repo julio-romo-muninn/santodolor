@@ -20,7 +20,15 @@ export default function Footer() {
             <div><h4 className="label">Redes</h4><ul><li><a href="https://instagram.com/">Instagram</a></li><li><a href="https://wa.me/">WhatsApp</a></li><li><a href="https://youtube.com/">YouTube</a></li></ul></div>
           </div>
         </div>
-        <div className="legal label"><span>© 2026 Santo Dolor · Hecho en México · NOM-070</span><span>Evite el exceso · Venta sólo a mayores de 18 años</span></div>
+        <div className="legal label">
+          <span>© 2026 Santo Dolor · Hecho en México · NOM-070</span>
+          <span className="legal-links">
+            <a href="/terminos-y-condiciones.html">Términos</a>
+            <a href="/aviso-de-privacidad.html">Privacidad</a>
+            <a href="/politica-de-cookies.html">Cookies</a>
+          </span>
+          <span>El abuso en el consumo de este producto es nocivo para la salud · Venta sólo a mayores de 18 años</span>
+        </div>
       </div>
       <div className="display mega grunge" aria-hidden="true">Santo Dolor</div>
     </footer>
